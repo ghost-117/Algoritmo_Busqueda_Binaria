@@ -26,6 +26,7 @@ public class BinarySearchFiles{
         return numLines;
     }
 
+    // Verificar si el arreglo está ordenado
     public boolean isArraySorted(int[] array){
         for (int i = 0; i < array.length - 1; i++){
             if (array[i] > array[i + 1])
@@ -54,7 +55,6 @@ public class BinarySearchFiles{
             else
                 fin = medio - 1;
         }
-
         return -1;
     }
 
@@ -65,7 +65,8 @@ public class BinarySearchFiles{
             return -1;
         
         int medio = inicio + (fin - inicio) / 2;
-
+        
+        // Elemento encontrado
         if (array[medio] == target)
             return medio;
         
@@ -82,6 +83,7 @@ public class BinarySearchFiles{
         return binarySearchRecursive(array, target, 0, array.length - 1);
     }
 
+    // Leer archivo y convertir a arreglo de enteros
     public int[] fileToIntArray(String fileName){
         File file;
         FileReader reader;
@@ -94,7 +96,7 @@ public class BinarySearchFiles{
         try{
             t = countFileLines(fileName);
             array = new int[t];
-            file = new File("C:\\Archivos\\" + fileName);
+            file = new File("C:\\archivos\\" + fileName);
             reader = new FileReader(file);
             bufer = new BufferedReader(reader);
             
@@ -109,28 +111,29 @@ public class BinarySearchFiles{
         return array;
     }
 
-    // Resultados de búsqueda a archivo
+    // Escribir resultados de búsqueda a archivo
     public void writeSearchResultToFile(String fileName, int target, int resultado, int[] array){
         FileWriter file;
         PrintWriter writer;
         
         try{
-            file = new FileWriter("c:\\Archivos\\" + fileName);
+            file = new FileWriter("c:\\archivos\\" + fileName);
             writer = new PrintWriter(file);
-            System.out.println("--------------------------------");
+            System.out.println("========================================");
             System.out.println("   RESULTADO DE BÚSQUEDA BINARIA");
-            writer.println("Número buscado: " + target);
+            System.out.println("========================================");
+            System.out.println("Número buscado: " + target);
             
             if (resultado != -1){
                 System.out.println("Estado: ENCONTRADO");
                 System.out.println("Posición en el arreglo: " + resultado);
                 System.out.println("Valor en esa posición: " + array[resultado]);
             } else {
-                writer.println("Estado: NO ENCONTRADO");
-                writer.println("El número no existe en el arreglo");
+                System.out.println("Estado: NO ENCONTRADO");
+                System.out.println("El número no existe en el arreglo");
             }
             
-            writer.println("------------------------------------");
+            System.out.println("========================================");
             file.close();
         } catch ( Exception e) {
             System.out.println("Error al crear el archivo: " + e.toString());
