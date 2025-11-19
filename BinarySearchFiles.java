@@ -33,4 +33,51 @@ public class BinarySearchFiles{
         return true;
     }
 
+    // Búsqueda Binaria Iterativa
+    public int binarySearch(int[] array, int target){
+        int inicio = 0;
+        int fin = array.length - 1;
+        
+        while (inicio <= fin){
+            int medio = inicio + (fin - inicio) / 2;
+            
+            // Verificar si el target está en el medio
+            if (array[medio] == target)
+                return medio;
+            
+            // Si target es mayor, ignorar mitad izquierda
+            if (array[medio] < target)
+                inicio = medio + 1;
+            
+            // Si target es menor, ignorar mitad derecha
+            else
+                fin = medio - 1;
+        }
+
+        return -1;
+    }
+
+    // Búsqueda Binaria Recursiva
+    public int binarySearchRecursive(int[] array, int target, int inicio, int fin){
+
+        if (inicio > fin)
+            return -1;
+        
+        int medio = inicio + (fin - inicio) / 2;
+
+        if (array[medio] == target)
+            return medio;
+        
+        // Si target es menor, buscar en mitad izquierda
+        if (array[medio] > target)
+            return binarySearchRecursive(array, target, inicio, medio - 1);
+        
+        // Si target es mayor, buscar en mitad derecha
+        return binarySearchRecursive(array, target, medio + 1, fin);
+    }
+
+    // Facilitar llamada recursiva
+    public int binarySearchRecursive(int[] array, int target){
+        return binarySearchRecursive(array, target, 0, array.length - 1);
+    }
 }
