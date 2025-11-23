@@ -1,0 +1,8 @@
+========================================
+   RESULTADO DE BÚSQUEDA BINARIA
+========================================
+Número buscado: 59
+Estado: ENCONTRADO
+Posición en el arreglo: 13
+Valor en esa posición: 59
+========================================
